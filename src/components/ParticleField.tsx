@@ -1,5 +1,6 @@
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
+import type { IOptions, RecursivePartial } from "@tsparticles/engine";
 import { useEffect, useMemo, useState } from "react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
@@ -29,7 +30,7 @@ export function ParticleField({ liteMode = false }: { liteMode?: boolean }) {
     };
   }, [reduced]);
 
-  const options = useMemo(
+  const options = useMemo<RecursivePartial<IOptions>>(
     () => ({
       fullScreen: false,
       background: { color: { value: "transparent" } },

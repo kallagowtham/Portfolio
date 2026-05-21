@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +41,7 @@ function scrambleTo(
 export function useScrambleTitle(
   finalText: string,
   reducedMotion: boolean,
-): React.RefObject<HTMLHeadingElement | null> {
+): RefObject<HTMLHeadingElement> {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useLayoutEffect(() => {

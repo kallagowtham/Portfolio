@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 /** Word-by-word opacity scrub tied to scroll */
 export function useWordScrubReveal(
   reducedMotion: boolean,
-): React.RefObject<HTMLParagraphElement | null> {
-  const ref = useRef<HTMLParagraphElement | null>(null);
+): RefObject<HTMLParagraphElement> {
+  const ref = useRef<HTMLParagraphElement>(null);
 
   useLayoutEffect(() => {
     const el = ref.current;
